@@ -1,5 +1,33 @@
 # Astro Starter Kit: Minimal
 
+## Production deployment
+
+Production is the existing Cloudflare Pages project `kc-endodontics`, which serves
+`https://www.kcendodontics.com`. The GitHub repository is
+`alphadogagency/KC-Endodontics`.
+
+`.github/workflows/deploy-cloudflare-pages.yml` builds and deploys every push to
+`main`. It can also be rerun from GitHub Actions using **Run workflow** on `main`.
+The workflow checks Astro/TypeScript, builds with `npm run build:pages`, and uses
+Wrangler to upload `dist` to the existing project. It does not depend on the old
+Cloudflare Git integration. The normal `npm run build` additionally packages the
+separate ChatGPT Sites worker; that packaging is not needed for Cloudflare Pages.
+
+Deployment configuration is stored in GitHub Actions settings:
+
+- Repository secret `CLOUDFLARE_API_TOKEN`: a Cloudflare token with only the
+  account's **Cloudflare Pages: Edit** permission. Never commit the token.
+- Repository variable `CLOUDFLARE_ACCOUNT_ID`: the agency Cloudflare account ID.
+
+The account token is named **KC Endodontics GitHub Actions** and expires on
+October 14, 2027. Replace the GitHub secret with a renewed token before then.
+
+The deployment token is available only to the upload step, after the build and
+checks. The workflow runs only on `main`, including manual runs. Disable the old
+Cloudflare automatic Git builds when enabling this workflow to avoid duplicate
+deployments. After pushing, check the **Deploy Cloudflare Pages** workflow and
+verify the affected production URLs before reporting that changes are live.
+
 ## Google Ads landing pages
 
 - Root canal: `https://www.kcendodontics.com/ppc/root-canal/`
