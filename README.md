@@ -1,5 +1,27 @@
 # Astro Starter Kit: Minimal
 
+## Google Ads landing pages
+
+- Root canal: `https://www.kcendodontics.com/ppc/root-canal/`
+- Cracked tooth / dental trauma: `https://www.kcendodontics.com/ppc/cracked-tooth/`
+
+Use these exact trailing-slash URLs as the ads' final URLs. Both pages use the
+shared `src/components/ppc/LandingPage.astro` template, with campaign copy in
+`src/lib/ppc.ts` and the client-supplied reviews and FAQs in
+`src/lib/ppc-content.json`. The FAQ structured data uses the same answers as the
+page. Optimized client photos are in `src/assets/ppc/`.
+
+The pages retain GTM container `GTM-5QD3ZK78`. Every telephone link pushes
+`phone_call_click` with `cta_location` (for example, `hero`, `faq`, or
+`sticky_mobile`) and `landing_page` (`root-canal` or `cracked-tooth`). Telephone
+navigation remains native, and displayed phone numbers remain live text for
+number replacement. The ads manager should verify the corresponding conversion
+tags and forwarding-number setup in GTM Preview / Google Ads before launching;
+the website event alone does not configure those account settings.
+
+Both pages have `noindex, follow`, are absent from navigation and the XML sitemap,
+and remain accessible to crawlers through `robots.txt`.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

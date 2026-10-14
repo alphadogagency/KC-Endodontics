@@ -7,6 +7,9 @@ interface Props {
   description?: string;
   structuredData?: Record<string, unknown>;
   noindex?: boolean;
+  practiceStructuredData?: Record<string, unknown>;
+  bodyClass?: string;
+  localFonts?: boolean;
 }
 
 const {
@@ -14,6 +17,9 @@ const {
   description = site.description,
   structuredData,
   noindex = false,
+  practiceStructuredData = dentistStructuredData,
+  bodyClass,
+  localFonts = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const socialImage = new URL("/logo.jpg", site.url).href;
@@ -60,20 +66,23 @@ const socialImage = new URL("/logo.jpg", site.url).href;
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content="KC Endodontics logo" />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(dentistStructuredData)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(practiceStructuredData)} />
 
     {structuredData && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     )}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Spectral:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
+    {!localFonts && <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Spectral:wght@500;600&display=swap"
+        rel="stylesheet"
+      />
+    </>}
+    <slot name="head" />
   </head>
-  <body class="overflow-x-hidden bg-background text-foreground">
+  <body class:list={["overflow-x-hidden bg-background text-foreground", bodyClass]}>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QD3ZK78"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

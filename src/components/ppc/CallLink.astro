@@ -1,0 +1,29 @@
+---
+import { site } from "../../lib/site";
+
+interface Props {
+  location: string;
+  label?: string;
+  variant?: "primary" | "inverse" | "text" | "sticky";
+  class?: string;
+}
+
+const { location, label = "Call", variant = "primary", class: className } = Astro.props;
+---
+
+<a
+  href={site.phone.href}
+  data-cta-location={location}
+  aria-label={`${label ? `${label} ` : ""}${site.phone.display} — KC Endodontics`}
+  class:list={[
+    "ppc-call",
+    variant === "primary" && "button-primary",
+    variant === "inverse" && "button-inverse",
+    variant === "text" && "ppc-call-text",
+    variant === "sticky" && "ppc-mobile-call",
+    className,
+  ]}
+>
+  <span>{label && <>{label}{" "}</>}<span class="phone-number">{site.phone.display}</span></span>
+  {variant !== "text" && <span aria-hidden="true">↗</span>}
+</a>

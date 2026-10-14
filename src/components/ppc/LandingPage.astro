@@ -1,0 +1,316 @@
+---
+import { Image, getImage } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import CallLink from "./CallLink.astro";
+import OfficeMap from "../OfficeMap.astro";
+import { site, dentistStructuredData } from "../../lib/site";
+import { campaigns, crackTreatments, traumaTypes } from "../../lib/ppc";
+import heroPhoto from "../../assets/ppc/patient-in-chair.webp";
+import chairPhoto from "../../assets/ppc/dentist-chair.webp";
+import instrumentsPhoto from "../../assets/ppc/dental-instruments.webp";
+import logo from "../../assets/ppc/logo.webp";
+import "../../styles/ppc.css";
+
+interface Props { campaign: keyof typeof campaigns; }
+const { campaign } = Astro.props;
+const content = campaigns[campaign];
+const cracked = campaign === "cracked-tooth";
+const heroWidths = [400, 640, 960, 1200];
+const heroSizes = "(min-width: 1280px) 536px, (min-width: 1024px) 45vw, (min-width: 768px) 640px, calc(100vw - 2.5rem)";
+const hero = await getImage({ src: heroPhoto, format: "webp", width: 1200, widths: heroWidths });
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: content.faqs.map(({ question, answer }) => ({
+    "@type": "Question", name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+const practiceSchema = {
+  ...dentistStructuredData,
+  description: content.schemaDescription,
+  telephone: "+1-913-642-3636",
+  areaServed: content.areas,
+  medicalSpecialty: "Dentistry",
+};
+---
+
+<Layout title={content.title} description={content.description} noindex localFonts
+  structuredData={faqSchema} practiceStructuredData={practiceSchema} bodyClass="ppc-page">
+  <link slot="head" rel="preload" as="image" href={hero.src}
+    imagesrcset={hero.srcSet.attribute} imagesizes={heroSizes} fetchpriority="high" />
+  <link slot="head" rel="preload" as="font" href="/fonts/ppc/open-sans-latin.woff2" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" as="font" href="/fonts/ppc/spectral-600-latin.woff2" type="font/woff2" crossorigin />
+
+  <div class="ppc-utility">
+    <div class="shell">
+      <CallLink location="utility_bar" variant="text" label={content.utility} />
+      <a class="ppc-directions" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Prairie Village · Directions <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="ppc-header">
+    <div class="shell">
+      <div class="ppc-brand">
+        <Image src={logo} width={128} height={89} alt="" loading="eager" />
+        <div><strong>KC Endodontics</strong><span>Endodontic Specialty Care</span></div>
+      </div>
+      <CallLink location="header" label="Call Now —" class="ppc-header-call" />
+    </div>
+  </header>
+
+  <main id="main-a" data-campaign={campaign}>
+    <section class:list={["ppc-hero", cracked && "ppc-hero-cracked"]} aria-labelledby="hero-title">
+      <div class="shell ppc-hero-grid">
+        <div class="ppc-hero-copy">
+          <p class="eyebrow">{content.eyebrow}</p>
+          <h1 id="hero-title">{content.headline}{" "}<span class="ppc-headline-end">{content.headlineEnd}</span></h1>
+          <p class="ppc-hero-intro">{content.intro}</p>
+          <CallLink location="hero" label={content.heroCta} />
+          <p class="ppc-microcopy">{content.microcopy}</p>
+          <ul class="ppc-hero-trust" aria-label="Practice qualities">
+            {content.trust.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+            <li><span aria-hidden="true">✓</span><span><span class="ppc-stars" aria-label="Five stars">★★★★★</span> 5-star Google reviews</span></li>
+          </ul>
+        </div>
+        <figure class="ppc-hero-photo">
+          <img src={hero.src} srcset={hero.srcSet.attribute} sizes={heroSizes}
+            width={1200} height={800} alt="Patient receiving dental care in a treatment chair"
+            loading="eager" decoding="async" fetchpriority="high" />
+          <figcaption><span class="eyebrow">Focused on your natural smile</span><strong>Specialist care.<br />A reassuring next step.</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {cracked && (
+      <section class="ppc-urgent-wrap" aria-labelledby="urgent-title">
+        <div class="shell">
+          <div class="ppc-urgent">
+            <p class="eyebrow">Dental trauma · Act right away</p>
+            <h2 id="urgent-title">Knocked Out Tooth or Tooth Knocked Loose? Call Now — Time Matters.</h2>
+            <p>A knocked-out permanent tooth is a true dental emergency. The best chance of saving it is getting professional care within about 30 minutes.</p>
+            <ol class="ppc-first-aid">
+              <li><span aria-hidden="true">01</span><p>Pick the tooth up by the <strong>crown</strong> (chewing surface) — never touch the root.</p></li>
+              <li><span aria-hidden="true">02</span><p>If it's dirty, gently rinse with water. Don't scrub or dry it.</p></li>
+              <li><span aria-hidden="true">03</span><p>If you can do so safely, gently place it back in the socket. If not, keep it moist in <strong>milk</strong> or in your mouth next to your cheek. Don't store it in tap water.</p></li>
+              <li><span aria-hidden="true">04</span><p><CallLink location="urgent_steps" variant="text" label="Call us immediately:" /></p></li>
+            </ol>
+            <p class="ppc-safety">These steps are for adult (permanent) teeth only — do not put a knocked-out baby tooth back in. If our office is closed, seek emergency dental care right away. For serious facial injuries, heavy bleeding, or a possible head injury, call 911 or go to the nearest emergency room.</p>
+            <CallLink location="urgent_banner" label="Tooth Injury? Call Right Away —" />
+          </div>
+        </div>
+      </section>
+    )}
+
+    <div class="ppc-credentials">
+      <ul class="shell">
+        <li>Specialist Member, American Association of Endodontists</li>
+        <li>Tufts University Endodontic Training</li>
+        <li>3D Cone Beam CT Imaging</li>
+        <li>Carl Zeiss Surgical Microscopes</li>
+      </ul>
+    </div>
+
+    <section class="ppc-section" aria-labelledby="symptoms-title">
+      <div class="shell">
+        <div class="ppc-section-heading">
+          <p class="eyebrow">{content.symptomsEyebrow}</p>
+          <h2 id="symptoms-title">{content.symptomsTitle}</h2>
+          <p>{content.symptomsIntro}</p>
+        </div>
+        <ul class="ppc-symptoms">
+          {content.symptoms.map((symptom) => <li><span class="ppc-check" aria-hidden="true">✓</span><span>{symptom}</span></li>)}
+        </ul>
+        {cracked && <div class="ppc-diagnosis"><h3>Why cracked tooth pain is hard to diagnose</h3><p>“My tooth hurts when I bite.” If that sounds familiar, a focused exam can help find the cause. A crack can open and close with pressure, so the pain may be hard to reproduce. Small cracks often don't show up on a standard dental X-ray. That's why a specialist evaluation with magnification, bite testing, and 3D imaging matters.</p></div>}
+        <p class="ppc-callout">{content.symptomsCallout}</p>
+        {!cracked && <p class="ppc-safety">If you have facial swelling that is spreading, a fever, or difficulty breathing or swallowing, go to the nearest emergency room or call 911.</p>}
+        <CallLink location="symptoms" label={content.symptomsCta} />
+      </div>
+    </section>
+
+    {cracked && <>
+      <section class="ppc-section ppc-tinted" aria-labelledby="repair-title">
+        <div class="shell">
+          <div class="ppc-section-heading">
+            <p class="eyebrow">Cracked tooth repair</p>
+            <h2 id="repair-title">Cracked Tooth Repair: Can My Tooth Be Saved?</h2>
+            <p>It depends on the type, location, and depth of the crack. Dr. Moore will give you an honest, clear answer about your options and the realistic outlook for your tooth.</p>
+          </div>
+          <div class="ppc-treatment-grid">
+            {crackTreatments.map((item, i) => <article><span class="ppc-number" aria-hidden="true">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          </div>
+          <p class="ppc-after-grid">Many cracked and fractured teeth can be saved when they're treated early. KC Endodontics coordinates closely with your general dentist on the crown or final restoration.</p>
+          <CallLink location="treatment_options" label="Call to Save Your Tooth —" />
+        </div>
+      </section>
+      <section class="ppc-section" aria-labelledby="trauma-title">
+        <div class="shell ppc-split">
+          <div>
+            <p class="eyebrow">Dental trauma</p>
+            <h2 id="trauma-title">Broken Tooth or Tooth Injury? Get It Checked Promptly.</h2>
+            <p>An impact from a fall, sport, or accident can damage the inside of a tooth even when the visible damage looks small. Prompt evaluation makes an important difference in what can be saved.</p>
+            <p class="ppc-callout">Follow-up matters after dental trauma — some changes don't show up for weeks or months. If you're unsure how serious an injury is, call and tell us what happened.</p>
+            <CallLink location="dental_trauma" label="Tooth Injury? Call Right Away —" />
+          </div>
+          <div class="ppc-trauma-list">{traumaTypes.map((item) => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+        </div>
+      </section>
+    </>}
+
+    <section class="ppc-section ppc-tinted" aria-labelledby="specialist-title">
+      <div class="shell ppc-split ppc-specialist">
+        <figure class="ppc-section-photo">
+          <Image src={chairPhoto} width={960} height={640} widths={[400, 640, 960]}
+            sizes="(min-width: 1024px) 45vw, calc(100vw - 2.5rem)" alt="Dental treatment chair and equipment in a bright treatment room" loading="lazy" decoding="async" />
+          <figcaption>Advanced technology. Thoughtful care.</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Specialist care</p>
+          <h2 id="specialist-title">{content.specialistTitle}</h2>
+          <p>{content.specialistIntro}</p>
+          <div class="ppc-features">
+            {content.features.map((feature, i) => <article><span aria-hidden="true">0{i + 1}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>)}
+          </div>
+          <CallLink location="specialist" />
+        </div>
+      </div>
+    </section>
+
+    <section class="ppc-section" aria-labelledby="reviews-title">
+      <div class="shell">
+        <div class="ppc-section-heading ppc-centered">
+          <p class="eyebrow">Patient reviews</p>
+          <h2 id="reviews-title">{content.reviewsTitle}</h2>
+          <p><span class="ppc-stars" aria-label="Five stars">★★★★★</span> 5-star reviews on Google</p>
+        </div>
+        <div class="ppc-review-grid">
+          {content.reviews.slice(0, 2).map((review) => <figure class="ppc-review"><span class="ppc-stars" aria-label="Five stars">★★★★★</span><blockquote>{review.quote}</blockquote><figcaption><strong>{review.name}</strong><span>Google review</span></figcaption></figure>)}
+        </div>
+        <details class="ppc-more-reviews" open>
+          <summary><span class="ppc-show-more">Show more reviews</span><span class="ppc-show-less">Show fewer reviews</span><span aria-hidden="true">＋</span></summary>
+          <div class="ppc-review-grid">
+            {content.reviews.slice(2).map((review) => <figure class="ppc-review"><span class="ppc-stars" aria-label="Five stars">★★★★★</span><blockquote>{review.quote}</blockquote><figcaption><strong>{review.name}</strong><span>Google review</span></figcaption></figure>)}
+          </div>
+        </details>
+        <div class="ppc-centered ppc-section-cta"><CallLink location="reviews" label="Join Our Happy Patients — Call" /></div>
+      </div>
+    </section>
+
+    <section class="ppc-section ppc-tinted" aria-labelledby="process-title">
+      <div class="shell ppc-split ppc-process">
+        <div>
+          <p class="eyebrow">What to expect</p>
+          <h2 id="process-title">{content.processTitle}</h2>
+          {content.processIntro && <p>{content.processIntro}</p>}
+          <ol class="ppc-steps">
+            {content.steps.map((step, i) => <li><span class="ppc-number" aria-hidden="true">0{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+          </ol>
+          <CallLink location="process" label="Call Now to Schedule —" />
+        </div>
+        <figure class="ppc-section-photo">
+          <Image src={instrumentsPhoto} width={960} height={640} widths={[400, 640, 960]}
+            sizes="(min-width: 1024px) 45vw, calc(100vw - 2.5rem)" alt="Dental instruments carefully arranged for treatment" loading="lazy" decoding="async" />
+          <figcaption>Clear answers at every step.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ppc-section ppc-comfort" aria-labelledby="comfort-title">
+      <div class="shell ppc-split">
+        <div>
+          <p class="eyebrow">Comfort options</p>
+          <h2 id="comfort-title">{content.comfortTitle}</h2>
+          {cracked ? <p>KC Endodontics offers nitrous oxide (provided by Dr. Moore) and IV sedation administered and monitored by a board-eligible anesthesiologist. All patients are welcome to ask — and we accept Missouri Medicaid for sedation cases.</p> : <p>You're not alone. KC Endodontics offers sedation for endodontic treatment, and every patient is welcome to ask about it.</p>}
+          <CallLink location="sedation" variant="inverse" label="Ask About Sedation — Call" />
+        </div>
+        <div>
+          <div class="ppc-sedation-options">
+            <article><h3>IV Sedation</h3><p>Administered and monitored by a board-eligible anesthesiologist. Benefits verified before treatment.</p></article>
+            <article><h3>Nitrous Oxide</h3><p>A lighter option for children and adults, provided by Dr. Moore during your visit.</p></article>
+          </div>
+          {!cracked && <p class="ppc-comfort-note">Yes, we're in Kansas — and yes, we accept Missouri Medicaid for sedation cases. Call with your plan information and our team will handle the rest.</p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="ppc-section" aria-labelledby="doctor-title">
+      <div class="shell ppc-split ppc-doctor">
+        <figure class="ppc-doctor-badge"><span aria-hidden="true">EM</span><figcaption><strong>J. Eric Moore, DDS</strong><span>Endodontic specialist</span></figcaption></figure>
+        <div>
+          <p class="eyebrow">Your endodontist</p>
+          <h2 id="doctor-title">Meet Dr. J. Eric Moore, DDS</h2>
+          <p>Dr. Moore graduated with honors from the University of the Pacific in San Francisco, where he was inducted into the Omicron Kappa Upsilon Honor Society, and completed his endodontic specialty training at Tufts University in Boston. He's known among colleagues for his ethics, his compassion for patients, and his {content.doctorEnd}</p>
+          <dl class="ppc-doctor-facts">
+            <div><dt>Training</dt><dd>Tufts University</dd></div><div><dt>Approach</dt><dd>Patient-first</dd></div><div><dt>Focus</dt><dd>Endodontics</dd></div>
+          </dl>
+          <CallLink location="doctor" />
+        </div>
+      </div>
+    </section>
+
+    {!cracked && <section class="ppc-section ppc-tinted" aria-labelledby="cost-title">
+      <div class="shell ppc-split">
+        <div><p class="eyebrow">Up-front information</p><h2 id="cost-title">Root Canal Cost & Insurance</h2></div>
+        <div><p>The cost of a root canal depends on the tooth and the complexity of the problem. We believe in up-front information on cost — during your evaluation, our team will explain your recommended treatment and the fees before anything begins. Saving your natural tooth can often cost less than extracting and replacing it.</p>
+          <p class="ppc-callout">Missouri Medicaid accepted for sedation cases. Call with your insurance information and we'll help you understand your coverage.</p>
+          <CallLink location="insurance" label="Call for Pricing & Insurance —" />
+        </div>
+      </div>
+    </section>}
+
+    <section class="ppc-section" aria-labelledby="faq-title">
+      <div class="shell ppc-faq-layout">
+        <div><p class="eyebrow">Your questions, answered</p><h2 id="faq-title">{content.faqTitle}</h2><CallLink location="faq" variant="text" label="Still Have Questions? Call" /></div>
+        <div class="ppc-faqs">
+          {content.faqs.map(({ question, answer }) => <details><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="ppc-section ppc-tinted" aria-labelledby="location-title">
+      <div class="shell ppc-split ppc-location">
+        <div><p class="eyebrow">Visit our office</p><h2 id="location-title">{content.locationTitle}</h2><p>{content.locationIntro}</p>
+          <address><strong>KC Endodontics</strong><br />{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</address>
+          <CallLink location="location" variant="text" label="Phone:" />
+          <dl class="ppc-hours">{site.hours.map(({days,hours}) => <div><dt>{days}</dt><dd>{hours}</dd></div>)}</dl>
+          <a class="ppc-directions" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+        </div>
+        <OfficeMap />
+      </div>
+    </section>
+
+    <section class="ppc-final" aria-labelledby="final-title">
+      <div class="shell"><p class="eyebrow">KC Endodontics · Prairie Village</p><h2 id="final-title">{content.finalTitle}</h2><p>{content.finalIntro}</p><CallLink location="final" variant="inverse" /></div>
+    </section>
+  </main>
+
+  <footer class="ppc-footer">
+    <div class="shell"><div><strong>KC Endodontics</strong><p>{site.address.full}</p><CallLink location="footer" variant="text" label="" /></div><div><a href="/disclaimer/">Disclaimer & privacy</a><p>© {new Date().getFullYear()} KC Endodontics</p></div></div>
+  </footer>
+  <CallLink location="sticky_mobile" variant="sticky" label="Call Now:" />
+
+  <script>
+    // Keep the native telephone action intact. One delegated handler covers all
+    // campaign telephone links, including numbers replaced by call tracking.
+    const campaignPage = document.querySelector<HTMLElement>("[data-campaign]");
+    if (campaignPage) {
+      document.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const link = target?.closest<HTMLAnchorElement>('a[href^="tel:"]');
+        if (!link) return;
+        const trackingWindow = window as Window & { dataLayer?: Record<string, unknown>[] };
+        trackingWindow.dataLayer = trackingWindow.dataLayer || [];
+        trackingWindow.dataLayer.push({
+          event: "phone_call_click",
+          cta_location: link.dataset.ctaLocation || "page",
+          landing_page: campaignPage.dataset.campaign,
+        });
+      });
+      const reviews = document.querySelector<HTMLDetailsElement>(".ppc-more-reviews");
+      const mobile = window.matchMedia("(max-width: 767px)");
+      const updateReviews = () => { if (reviews) reviews.open = !mobile.matches; };
+      updateReviews();
+      mobile.addEventListener("change", updateReviews);
+    }
+  </script>
+</Layout>
