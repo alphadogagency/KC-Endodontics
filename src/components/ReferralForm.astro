@@ -1,0 +1,62 @@
+<div class="referral-form">
+  <div class="referral-form__actions">
+    <a
+      href="/files/2020/02/PV-referral-form.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="button-secondary"
+    >
+      Print Referral
+    </a>
+    <span>Opens the printable PDF in a new tab.</span>
+  </div>
+
+  <iframe
+    id="JotFormIFrame-262915184085058"
+    title="KC Endo Referral Form"
+    src="https://form.jotform.com/262915184085058"
+    allow="geolocation; microphone; camera; fullscreen; payment"
+    scrolling="no"
+    style="min-width:100%;max-width:100%;height:539px;border:none;"
+  ></iframe>
+
+  <p class="referral-form__fallback">
+    If the form does not load,
+    <a href="https://form.jotform.com/262915184085058" target="_blank" rel="noopener noreferrer">
+      open the referral form in a new tab
+    </a>.
+  </p>
+</div>
+
+<script is:inline src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
+<script is:inline>
+  window.jotformEmbedHandler?.(
+    "iframe[id='JotFormIFrame-262915184085058']",
+    "https://form.jotform.com/"
+  );
+</script>
+
+<style>
+  .referral-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-block: 1.5rem 2rem;
+  }
+
+  .referral-form__actions .button-secondary {
+    text-decoration: none;
+  }
+
+  .referral-form__actions span,
+  .referral-form__fallback {
+    color: var(--color-fine);
+    font-size: 0.875rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+  }
+</style>
