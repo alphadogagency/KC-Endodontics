@@ -1,7 +1,7 @@
 ---
 slug: contact-us
 title: Contact KC Endodontics
-description: Contact KC Endodontics in Prairie Village, Kansas for scheduling, directions, office hours, phone and fax information.
+description: Contact KC Endodontics in Prairie Village, Kansas for scheduling, directions, office hours, phone, fax and email information.
 eyebrow: We are here to help
 summary: Call the Prairie Village office for scheduling, visit questions, urgent dental concerns, or help coordinating a referral.
 template: hub
@@ -20,13 +20,15 @@ related:
 ---
 
 import OfficeMap from '../../../components/OfficeMap.astro';
+import { site } from '../../../lib/site';
 
-## Call the Prairie Village office
+## Contact the Prairie Village office
 
 The fastest way to schedule or get help with a time-sensitive dental concern is to call the team directly.
 
 **Phone:** [913-642-3636](tel:+19136423636)  
-**Fax:** 913-642-5066
+**Fax:** 913-642-5066<br />
+**Email:** <a href={`mailto:${site.email}`}>{site.email}</a>
 
 If you reach the office outside posted hours, follow the voicemail instructions. For a life-threatening medical emergency, call 911.
 

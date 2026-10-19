@@ -4,11 +4,17 @@ import { site } from "../lib/site";
 
 <div class="bg-primary-dark text-white">
   <div
-    class="shell flex min-h-9 items-center justify-between gap-4 py-2 text-xs"
+    class="shell grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-2 text-xs lg:flex lg:justify-between"
   >
     <a href={site.phone.href} class="font-bold tracking-wide">
       <span class="sm:hidden">Need help? Call now</span>
       <span class="hidden sm:inline">Need help today? Call {site.phone.display}</span>
+    </a>
+    <a
+      href={`mailto:${site.email}`}
+      class="order-3 col-span-2 w-fit break-all text-white/85 hover:text-white hover:underline lg:order-none"
+    >
+      Email: {site.email}
     </a>
     <a
       href={site.mapsUrl}
@@ -16,8 +22,8 @@ import { site } from "../lib/site";
       rel="noopener noreferrer"
       class="text-right text-white/85 hover:text-white hover:underline"
     >
-      <span class="sm:hidden">Prairie Village · Directions ↗</span>
-      <span class="hidden sm:inline">{site.address.full}</span>
+      <span class="xl:hidden">Prairie Village · Directions ↗</span>
+      <span class="hidden xl:inline">{site.address.full}</span>
     </a
     >
   </div>

@@ -10,6 +10,7 @@ export const site = {
     href: "tel:+19136423636",
   },
   fax: "913-642-5066",
+  email: "kcendodontics@gmail.com",
   address: {
     street: "3700 W. 83rd Street, Suite 106",
     city: "Prairie Village",
@@ -122,6 +123,7 @@ export const dentistStructuredData = {
   url: site.url,
   telephone: site.phone.display,
   faxNumber: site.fax,
+  email: site.email,
   image: new URL("/logo.jpg", site.url).href,
   sameAs: [site.facebookUrl],
   description: site.description,

@@ -20,6 +20,7 @@ related:
 ---
 
 import ReferralForm from "../../../../components/ReferralForm.astro";
+import { site } from "../../../../lib/site";
 
 ## Online referral form
 
@@ -31,7 +32,7 @@ Complete and submit the form below to refer a patient. If you prefer a paper for
 
 - **Phone:** [913-642-3636](tel:+19136423636)
 - **Fax:** 913-642-5066
-- **Email:** [kcendodontics@gmail.com](mailto:kcendodontics@gmail.com)
+- **Email:** <a href={`mailto:${site.email}`}>{site.email}</a>
 - **Address:** 3700 W. 83rd Street, Suite 106, Prairie Village, KS 66208
 
 For time-sensitive referrals, pain, swelling, or dental trauma, please call rather than relying on a document alone.

@@ -285,7 +285,15 @@ const practiceSchema = {
   </main>
 
   <footer class="ppc-footer">
-    <div class="shell"><div><strong>KC Endodontics</strong><p>{site.address.full}</p><CallLink location="footer" variant="text" label="" /></div><div><a href="/disclaimer/">Disclaimer & privacy</a><p>© {new Date().getFullYear()} KC Endodontics</p></div></div>
+    <div class="shell">
+      <div>
+        <strong>KC Endodontics</strong>
+        <p>{site.address.full}</p>
+        <CallLink location="footer" variant="text" label="" />
+        <p>Email: <a href={`mailto:${site.email}`} class="break-all">{site.email}</a></p>
+      </div>
+      <div><a href="/disclaimer/">Disclaimer & privacy</a><p>© {new Date().getFullYear()} KC Endodontics</p></div>
+    </div>
   </footer>
   <CallLink location="sticky_mobile" variant="sticky" label="Call Now:" />
 

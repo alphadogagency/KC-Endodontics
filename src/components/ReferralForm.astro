@@ -8,7 +8,7 @@ const printableReferral = "/files/2020/02/PV-referral-form.pdf";
   <address class="referral-form__contact" aria-label="Contact KC Endodontics">
     <span><strong>Phone:</strong> <a href={site.phone.href}>{site.phone.display}</a></span>
     <span><strong>Fax:</strong> {site.fax}</span>
-    <span><strong>Email:</strong> <a href="mailto:kcendodontics@gmail.com">kcendodontics@gmail.com</a></span>
+    <span><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></span>
   </address>
 
   <div class="referral-form__actions">
